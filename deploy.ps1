@@ -1,7 +1,13 @@
 
 $ErrorActionPreference = "Stop"
 
+Set-Location $PSScriptRoot
+
 Write-Host "Starting DockerWatch Deployment..."
+
+if (!(Test-Path alerts.log)) {
+    New-Item alerts.log -ItemType File
+}
 
 docker pull nidarshans/dockerwatch:latest
 
@@ -20,6 +26,7 @@ docker run -d `
     --restart unless-stopped `
     -p 127.0.0.1:5002:5001 `
     -v /var/run/docker.sock:/var/run/docker.sock `
+    -v "${PWD}/alerts.log:/app/alerts.log:ro" `
     nidarshans/dockerwatch:latest
 
 if ($LASTEXITCODE -ne 0) {
