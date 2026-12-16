@@ -1,5 +1,5 @@
 
-name: DockerWatch CI Pipeline
+name: DockerWatch CI/CD Pipeline
 
 on:
   push:
@@ -25,9 +25,7 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flask docker psutil
+        run: pip install flask docker psutil
 
       - name: Check Python syntax
         run: |
@@ -43,7 +41,7 @@ jobs:
 
       - name: Test Docker connection
         run: |
-          python -c "import docker; c=docker.from_env(); assert c.ping(); print('Docker connected successfully')"
+          python -c "import docker; assert docker.from_env().ping()"
 
       - name: Test Flask application
         run: |
@@ -52,11 +50,9 @@ jobs:
 
           with app.test_client() as client:
               assert client.get('/').status_code == 200
-
               response = client.get('/api/containers')
               assert response.status_code == 200
               assert any(c['name'] == 'watch-ci' for c in response.get_json())
-
               assert client.get('/api/alerts').status_code == 200
 
           print("All application tests passed!")
@@ -65,3 +61,30 @@ jobs:
       - name: Cleanup test container
         if: always()
         run: docker rm -f watch-ci || true
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and publish Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            nidarshans/dockerwatch:latest
+            nidarshans/dockerwatch:${{ github.sha }}
