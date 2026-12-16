@@ -1,0 +1,67 @@
+
+name: DockerWatch CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flask docker psutil
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile app.py
+          python -m py_compile recovery.py
+          python -m py_compile test_docker.py
+
+      - name: Verify Docker Engine
+        run: docker info
+
+      - name: Create test container
+        run: docker run -d --name watch-ci nginx:alpine
+
+      - name: Test Docker connection
+        run: |
+          python -c "import docker; c=docker.from_env(); assert c.ping(); print('Docker connected successfully')"
+
+      - name: Test Flask application
+        run: |
+          python - <<'PY'
+          from app import app
+
+          with app.test_client() as client:
+              assert client.get('/').status_code == 200
+
+              response = client.get('/api/containers')
+              assert response.status_code == 200
+              assert any(c['name'] == 'watch-ci' for c in response.get_json())
+
+              assert client.get('/api/alerts').status_code == 200
+
+          print("All application tests passed!")
+          PY
+
+      - name: Cleanup test container
+        if: always()
+        run: docker rm -f watch-ci || true
