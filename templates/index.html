@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DockerWatch</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>DockerWatch</h1>
+        <p>Docker Container Health Monitoring System</p>
+    </header>
+
+    <main>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Containers</h3>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="card green">
+                <h3>Running</h3>
+                <h2 id="running">0</h2>
+            </div>
+
+            <div class="card red">
+                <h3>Stopped / Other</h3>
+                <h2 id="stopped">0</h2>
+            </div>
+
+            <div class="card orange">
+                <h3>Unhealthy</h3>
+                <h2 id="unhealthy">0</h2>
+            </div>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Container Monitoring</h2>
+
+            <p id="connection">Connecting to Docker...</p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Container</th>
+                            <th>Image</th>
+                            <th>Status</th>
+                            <th>Health</th>
+                            <th>CPU</th>
+                            <th>Memory</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="containerTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>Container Logs</h2>
+            <pre id="logs">Select a container to view logs.</pre>
+        </section>
+        <section class="panel">
+            <h2>Live Performance Monitoring</h2>
+
+            <div class="graphs">
+                <div class="graph">
+                    <h3>Total CPU Utilization</h3>
+                    <canvas id="cpuChart"></canvas>
+                </div>
+
+                <div class="graph">
+                    <h3>Total Memory Usage</h3>
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Automatic Recovery Alerts</h2>
+            <pre id="alertHistory">No recovery alerts yet.</pre>
+        </section>
+    </main>
+
+    <footer>
+        DockerWatch | DevOps Mini Project
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

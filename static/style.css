@@ -1,0 +1,181 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+header {
+    background: #1e293b;
+    padding: 25px 35px;
+    border-bottom: 2px solid #38bdf8;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+main {
+    padding: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #38bdf8;
+}
+
+.card h3 {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+.card h2 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.green {
+    border-color: #22c55e;
+}
+
+.red {
+    border-color: #ef4444;
+}
+
+.orange {
+    border-color: #f59e0b;
+}
+
+.panel {
+    background: #1e293b;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #334155;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.start {
+    background: #16a34a;
+}
+
+.stop {
+    background: #dc2626;
+}
+
+.restart {
+    background: #d97706;
+}
+
+.logs {
+    background: #2563eb;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.running {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.stopped {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+pre {
+    background: #020617;
+    padding: 20px;
+    min-height: 150px;
+    max-height: 350px;
+    overflow: auto;
+    color: #22c55e;
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+
+.graphs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.graph {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.graph h3 {
+    color: #38bdf8;
+}
+
+#alertHistory {
+    color: #fbbf24;
+    background: #020617;
+    min-height: 100px;
+}
+
+td:nth-child(3) {
+    white-space: nowrap;
+}
+
+td:nth-child(5),
+td:nth-child(6) {
+    white-space: nowrap;
+}
